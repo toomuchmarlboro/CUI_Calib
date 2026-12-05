@@ -321,7 +321,7 @@ footer{display:flex;align-items:flex-end;gap:16px;padding:8px 14px 0;
   <div class="brand"><div class="mark"></div><b>A70</b> Local</div>
   <nav><a class="on" href="#">CAMERA</a><a href="#">MEASUREMENTS</a>
        <a href="#">SETTINGS</a><a href="#">LIBRARY</a></nav>
-  <div class="who"><div>radiometric</div><div class="dim" id="ipline">—</div></div>
+  <div class="who"><div>radiometric</div><div class="dim" id="ipline">-</div></div>
 </header>
 
 <div class="shell">
@@ -344,13 +344,13 @@ footer{display:flex;align-items:flex-end;gap:16px;padding:8px 14px 0;
           <div class="btn" id="palbtn">Iron</div>
           <div class="btn" id="rangebtn">Range</div>
           <div class="btn" id="autobtn">AUTO</div>
-          <input class="tempbox" id="hi" value="—">
+          <input class="tempbox" id="hi" value="-">
           <div style="display:flex;gap:5px;flex:1;width:76px;min-height:120px">
             <div class="bar" id="bar"></div>
             <div class="barlabels"><span id="l0"></span><span id="l1"></span>
               <span id="l2"></span><span id="l3"></span><span id="l4"></span></div>
           </div>
-          <input class="tempbox" id="lo" value="—">
+          <input class="tempbox" id="lo" value="-">
         </div>
       </div>
 
@@ -374,7 +374,7 @@ footer{display:flex;align-items:flex-end;gap:16px;padding:8px 14px 0;
 
     <div class="side">
       <div class="sect">
-        <div class="secth">Measurements <span id="frameinfo">—</span></div>
+        <div class="secth">Measurements <span id="frameinfo">-</span></div>
         <div class="tool">
           <div class="btn on" id="spottool">Spot</div>
           <div class="btn" id="boxtool">Box</div>
@@ -383,9 +383,9 @@ footer{display:flex;align-items:flex-end;gap:16px;padding:8px 14px 0;
         <div class="cols"><i>Active measurements</i><i>min</i><i>avg</i><i>max</i></div>
         <div id="mlist"><div class="empty">Click the image to add a spot. Drag for a box.</div></div>
         <div class="row"><div class="nm">Scene min / max</div>
-          <b id="scmin">—</b><s id="scmean">—</s><b id="scmax">—</b><div class="x"></div></div>
+          <b id="scmin">-</b><s id="scmean">-</s><b id="scmax">-</b><div class="x"></div></div>
         <div class="row"><div class="nm">Internal temperature</div>
-          <b id="housing">—</b><s></s><b></b><div class="x"></div></div>
+          <b id="housing">-</b><s></s><b></b><div class="x"></div></div>
       </div>
 
       <div class="sect">

@@ -15,7 +15,7 @@ captures that tool already wrote instead:
 
     python extract_palette.py --name Rainbow --from-capture 20261203_155011_086
 
-Aim the camera at a scene with a wide, smooth spread of temperatures — a warm
+Aim the camera at a scene with a wide, smooth spread of temperatures. A warm
 object with a halo around it works well. Plain scenes only exercise part of the
 scale and leave the rest to interpolation.
 """

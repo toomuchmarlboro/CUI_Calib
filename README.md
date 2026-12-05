@@ -3,7 +3,7 @@
 Software for pulling real temperature data off a FLIR A70 thermal camera over
 its Ethernet cable.
 
-The camera's own web page gives you a nice picture and nothing else — the JPEG
+The camera's own web page gives you a nice picture and nothing else. The JPEG
 it hands out is just colours, with no temperatures behind it. This reads the
 camera's measurement stream instead, so every pixel you save is a number in
 degrees Celsius that you can open in Excel or do maths on later.
@@ -16,7 +16,7 @@ Built and tested against A70 serial 89905734, firmware 42.0.0.
 
 You need Python installed. If you don't have it, get it from
 [python.org](https://www.python.org/downloads/) and tick **"Add Python to
-PATH"** on the first screen of the installer — that checkbox matters.
+PATH"** on the first screen of the installer. That checkbox matters.
 
 Then:
 
@@ -45,12 +45,12 @@ That's it. Everything below is detail you can read when you need it.
 
 ## If something doesn't work
 
-**"no FLIR camera answered"** — nine times out of ten the cable is out or the
+**"no FLIR camera answered"**. Nine times out of ten the cable is out or the
 camera is still booting. Check your network adapter has an address starting
 `169.254.` (run `ipconfig`). If Windows Firewall ever asked about Python and
 you clicked Cancel, that will also do it; allow it on the private network.
 
-**"another application holds the camera's control channel"** — something else
+**"another application holds the camera's control channel"**. Something else
 is already talking to the camera. Close any other window running this software.
 If one crashed, wait about three seconds and the camera lets go by itself. The
 camera's own web page is *not* the problem and can stay open.
@@ -116,11 +116,11 @@ patch of matt tape on it and aim at that.
 
 The colours are spread evenly across whatever temperature range the scale is
 set to. By default that range isn't the coldest and hottest pixel in the
-picture — it's the 0.5% and 99.5% points, which means the coldest and hottest
+picture. It is the 0.5% and 99.5% points, so the coldest and hottest
 half-percent of pixels are allowed to run off the ends.
 
 That sounds fussy but there's a reason. One of the test shots here runs from
-21.9 °C to 137.8 °C, except 99.5% of it is below 31.5 °C — it's a wall with a
+21.9 °C to 137.8 °C, except 99.5% of it is below 31.5 °C. It is a wall with a
 lamp in the middle. Stretch the colours over the full range and the wall turns
 into one flat blue blob while all the detail goes into a lamp that's half a
 percent of the image. Trim the ends and you can actually read the wall.
@@ -142,7 +142,7 @@ against the temperature it measured for that same pixel, which tells you what
 colour the camera assigns to each point on the scale.
 
 Rainbow is already done. Rendered through it, the output sits within about
-3 parts in 255 of the camera's own JPEG — close enough that you can't see the
+3 parts in 255 of the camera's own JPEG, close enough that you cannot see the
 difference.
 
 To do another one: pick it in the camera's web page, set Colorization to
@@ -157,9 +157,9 @@ after the name so you can tell.
 
 ## Two things that will confuse you if nobody says them
 
-**The camera does not send temperatures.** It sends raw sensor counts. The
-obvious setting for getting temperatures directly — `TemperatureLinear` — sends
-an empty picture on this firmware, every time. So the stream runs in
+**The camera does not send temperatures.** It sends raw sensor counts.
+The obvious setting for getting temperatures directly, `TemperatureLinear`,
+sends an empty picture on this firmware, every time. So the stream runs in
 `Radiometric` and the conversion is done here in software, using the
 calibration constants read out of the camera itself. Any guide that tells you
 to just set `TemperatureLinear` and read the numbers is going to waste your
@@ -206,8 +206,8 @@ them to see the options.
 
 Most software for these cameras goes through FLIR's Spinnaker SDK and a GenICam
 driver, which is a large install and fussy about Python versions. This doesn't.
-It speaks the camera's network protocols — GVCP for settings, GVSP for the
-image stream — directly over UDP, in plain Python. Nothing to install beyond
+It speaks the camera's network protocols directly over UDP, in plain Python:
+GVCP for settings, GVSP for the image stream. Nothing to install beyond
 the four packages in `requirements.txt`, and it works on Python 3.14, which the
 official wheels don't yet.
 
