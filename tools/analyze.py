@@ -29,7 +29,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import ListedColormap
 
-import flir_palettes
+import sys
+from pathlib import Path
+
+# Allow the script to be launched directly, or from a .bat, without the
+# repository root being on the import path already.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from flir_a70 import palettes as flir_palettes
+from flir_a70 import paths
 
 TIFF_SCALE = 100.0   # counts per degree
 TIFF_OFFSET = 100.0  # degrees added before storing, to keep the value unsigned
@@ -369,7 +377,7 @@ def main() -> None:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("target", nargs="?", default=None,
                         help="capture timestamp, folder or file; newest if omitted")
-    parser.add_argument("--outdir", default="captures")
+    parser.add_argument("--outdir", default=str(paths.CAPTURES))
     parser.add_argument("--all", action="store_true", help="process every capture")
     parser.add_argument("--montage", action="store_true",
                         help="lay all the captures out on one sheet, one shared scale")

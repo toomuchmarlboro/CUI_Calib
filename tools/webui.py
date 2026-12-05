@@ -28,9 +28,17 @@ from urllib.parse import urlparse
 import cv2
 import numpy as np
 
-import flir_a70
-import flir_palettes
-from flir_a70 import FlirA70, ObjectParameters
+import sys
+from pathlib import Path
+
+# Allow the script to be launched directly, or from a .bat, without the
+# repository root being on the import path already.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from flir_a70 import camera as flir_a70
+from flir_a70 import palettes as flir_palettes
+from flir_a70 import paths
+from flir_a70.camera import FlirA70, ObjectParameters
 
 PALETTES = flir_palettes.load_all()
 EXTRACTED = flir_palettes.extracted_names()
@@ -804,7 +812,7 @@ def main() -> None:
     parser.add_argument("--atmospheric", type=float, default=20.0)
     parser.add_argument("--distance", type=float, default=1.0)
     parser.add_argument("--humidity", type=float, default=0.5)
-    parser.add_argument("--outdir", default="captures")
+    parser.add_argument("--outdir", default=str(paths.CAPTURES))
     args = parser.parse_args()
 
     ip = args.ip or flir_a70.find_camera(args.serial)

@@ -29,9 +29,17 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-import flir_a70
-import flir_palettes
-from flir_a70 import FlirA70, ObjectParameters
+import sys
+from pathlib import Path
+
+# Allow the script to be launched directly, or from a .bat, without the
+# repository root being on the import path already.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from flir_a70 import camera as flir_a70
+from flir_a70 import palettes as flir_palettes
+from flir_a70 import paths
+from flir_a70.camera import FlirA70, ObjectParameters
 
 # Colour distance, in 0-255 BGR units, below which two colours count as equal.
 PLATEAU_TOLERANCE = 14.0
@@ -147,7 +155,7 @@ def main() -> None:
                         help="pause between frame pairs, seconds")
     parser.add_argument("--from-capture", default=None, metavar="STAMP",
                         help="use an existing capture instead of the live camera")
-    parser.add_argument("--outdir", default="captures")
+    parser.add_argument("--outdir", default=str(paths.CAPTURES))
     parser.add_argument("--low", type=float, default=None,
                         help="scale lower limit; detected from the image if omitted")
     parser.add_argument("--high", type=float, default=None)

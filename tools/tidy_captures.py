@@ -20,6 +20,15 @@ import shutil
 from collections import defaultdict
 from pathlib import Path
 
+import sys
+from pathlib import Path
+
+# Allow the script to be launched directly, or from a .bat, without the
+# repository root being on the import path already.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from flir_a70 import paths
+
 # Flat suffix -> the name it takes inside the capture folder.
 RENAMES = {
     ".celsius.npy": "celsius.npy",
@@ -54,7 +63,7 @@ def group(outdir: Path) -> dict[str, dict[str, Path]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--outdir", default="captures")
+    parser.add_argument("--outdir", default=str(paths.CAPTURES))
     parser.add_argument("--dry-run", action="store_true",
                         help="report the plan without touching anything")
     parser.add_argument("--copy", action="store_true",

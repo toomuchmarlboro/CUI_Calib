@@ -17,7 +17,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-PALETTE_DIR = Path(__file__).parent / "palettes"
+from . import paths
+
+PALETTE_DIR = paths.PALETTES
 
 # Fallbacks. These are *not* FLIR's palettes, only the closest stock colormaps.
 BUILTIN: dict[str, int | None] = {
