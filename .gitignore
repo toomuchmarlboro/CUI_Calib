@@ -1,0 +1,16 @@
+# Agent / editor state
+.claude/
+
+# Python environment and build artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+
+# OS cruft
+Thumbs.db
+desktop.ini
+.DS_Store

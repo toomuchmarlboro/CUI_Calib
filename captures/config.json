@@ -1,0 +1,33 @@
+{
+  "object_parameters": {
+    "emissivity": 0.85,
+    "reflected_c": 22.0,
+    "atmospheric_c": 22.0,
+    "distance_m": 2.5,
+    "humidity": 0.4,
+    "ext_optics_transmission": 1.0,
+    "ext_optics_c": 20.0
+  },
+  "palette": "Rainbow",
+  "auto_scale": false,
+  "span_low": 15.0,
+  "span_high": 60.0,
+  "measurements": [
+    {
+      "id": 1,
+      "kind": "spot",
+      "colour": "#ff4d4d",
+      "x": 320,
+      "y": 240
+    },
+    {
+      "id": 2,
+      "kind": "box",
+      "colour": "#4dd2ff",
+      "x": 280,
+      "y": 120,
+      "x2": 380,
+      "y2": 220
+    }
+  ]
+}
